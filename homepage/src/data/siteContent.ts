@@ -138,36 +138,55 @@ export interface RdPortfolioItem {
   summary: string;
   points: string[];
   image: string;
+  /** 실제 동작하는 라이브 사이트 주소 */
+  url: string;
 }
 
 export const RD_PORTFOLIO_ITEMS: RdPortfolioItem[] = [
   {
-    id: "case-trust",
+    id: "vernoa",
     badge: "CONCEPT / R&D",
-    conceptType: "정통 신뢰형 · 병·의원 R&D 시안",
-    title: "하늘바른 내과·검진센터",
+    conceptType: "피부과 · 프라이빗 메디컬 에스테틱",
+    title: "베르노아 피부과의원",
     summary:
-      "검진 항목 탐색 동선, 의료진 신뢰 섹션, 의료법 제56조 광고 주의 기준 및 일반·민감정보 분리 동의 예약 UI를 반영한 자체 R&D 시안입니다.",
+      "중앙 로고 분할 헤더와 절제된 아이보리 톤으로 전문의 중심 진료 신뢰를 설계한 피부과 라이브 사이트입니다.",
     points: [
-      "의료법 제56조 주의 문구 및 비급여 안내 구조 반영",
-      "개인정보·건강정보(민감정보) 분리 동의 문의 UI",
-      "모바일 원탭 검진 안내 및 구조화 데이터(MedicalClinic)",
+      "의료법 제45조 비급여 고지 · 제56조 광고 기준 반영",
+      "일반 · 민감정보 분리 동의 진료 예약 폼",
+      "MedicalClinic · FAQ 구조화 데이터(GEO) 탑재",
     ],
-    image: "/media/case-trust.png",
+    image: "/media/portfolio-vernoa.webp",
+    url: "https://vernoa-derm.vercel.app",
   },
   {
-    id: "case-premium",
+    id: "seongyu",
     badge: "CONCEPT / R&D",
-    conceptType: "프라이빗 프리미엄형 · 피부과 R&D 시안",
-    title: "메종 드 세라 피부과",
+    conceptType: "세무법인 · B2B 전문직",
+    title: "세무법인 선규",
     summary:
-      "과잉 장식과 자극적 배너를 배제하고, 절제된 여백과 에디토리얼 타이포그래피로 프라이빗 클리닉의 브랜드 권위를 설계한 자체 R&D 시안입니다.",
+      "업종 · 성장 단계별 세무 서비스를 메가메뉴와 통합 검색으로 탐색하고, 무료 절세진단으로 전환하는 전문직 사이트입니다.",
     points: [
-      "시술별 과장 표현을 배제한 차분한 에디토리얼 정보 계층",
-      "PC 1440px · 모바일 390px 고해상도 비주얼 비율 최적화",
-      "비대면 사전 상담 전환에 최적화된 간결한 문의 흐름",
+      "사업자 유형 · 매출 구간 선택형 절세진단 폼",
+      "9개 서비스 상세 · 사례 검색 · 파트너 프로필",
+      "개인정보처리방침 · 면책공고 등 정책 모달 완비",
     ],
-    image: "/media/case-premium.png",
+    image: "/media/portfolio-seongyu.webp",
+    url: "https://seongyu-tax.vercel.app",
+  },
+  {
+    id: "teron",
+    badge: "CONCEPT / R&D",
+    conceptType: "인테리어 · 공간 디자인 스튜디오",
+    title: "스튜디오 테르온",
+    summary:
+      "좌측 고정 사이드 레일과 풀블리드 히어로로 시공 사례를 주인공으로 세운 인테리어 포트폴리오 사이트입니다.",
+    points: [
+      "프로젝트 아카이브 필터 · 상세 페이지",
+      "공간 · 평수 · 예산 단계별 견적 의뢰 폼",
+      "스티키 클립 스택 · 아카이브 마키 시그니처 모션",
+    ],
+    image: "/media/portfolio-teron.webp",
+    url: "https://teron-interior.vercel.app",
   },
 ];
 

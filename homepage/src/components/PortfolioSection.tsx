@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { RD_PORTFOLIO_ITEMS } from "@/data/siteContent";
 
 interface PortfolioSectionProps {
@@ -40,22 +40,29 @@ export default function PortfolioSection({
               </h2>
             </div>
             <p className="ev_portfolio_note">
-              아래 시안은 고객 수주 사례가 아닌 일레브웹 자체 설계{" "}
-              <strong>CONCEPT / R&amp;D</strong> 작업물입니다. 병·의원 및
-              프리미엄 브랜드의 정보 계층과 법적 컴플라이언스 기준을 미리
-              확인하실 수 있습니다.
+              아래 사이트는 고객 수주 사례가 아닌 일레브웹 자체 설계{" "}
+              <strong>CONCEPT / R&amp;D</strong> 작업물입니다. 정적 시안이 아닌
+              실제 동작하는 라이브 웹으로, 병·의원 · 전문직 · 인테리어 업종의
+              정보 구조와 상담 전환 흐름을 직접 체험해 보실 수 있습니다.
             </p>
           </div>
 
           <div className="ev_rd_grid">
             {RD_PORTFOLIO_ITEMS.map((item) => (
-              <article key={item.id} className="ev_rd_card">
+              <a
+                key={item.id}
+                className="ev_rd_card"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.title} 라이브 사이트 새 창으로 보기`}
+              >
                 <div className="ev_rd_media">
                   <span className="ev_rd_badge">{item.badge}</span>
                   <img
                     src={item.image}
                     alt={`${item.title} (${item.badge})`}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>
@@ -72,8 +79,12 @@ export default function PortfolioSection({
                       </li>
                     ))}
                   </ul>
+                  <span className="ev_rd_link">
+                    라이브 사이트 보기
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

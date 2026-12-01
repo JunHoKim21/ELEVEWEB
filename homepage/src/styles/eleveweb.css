@@ -892,8 +892,8 @@ video {
 .ev_rd_grid {
   margin-top: 48px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .ev_rd_card {
@@ -948,7 +948,7 @@ video {
 }
 
 .ev_rd_body {
-  padding: 32px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -962,7 +962,7 @@ video {
 }
 
 .ev_rd_body h3 {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ev-ink);
@@ -995,6 +995,35 @@ video {
   flex-shrink: 0;
   margin-top: 3px;
   color: var(--ev-navy);
+}
+
+.ev_rd_card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ev_rd_card:focus-visible {
+  outline: 2px solid var(--ev-navy);
+  outline-offset: 4px;
+}
+
+.ev_rd_link {
+  margin-top: auto;
+  padding-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ev-navy);
+}
+
+.ev_rd_link svg {
+  transition: transform 0.25s ease;
+}
+
+.ev_rd_card:hover .ev_rd_link svg {
+  transform: translate(2px, -2px);
 }
 
 /* ===== 5. Package & Process (Light #FFFFFF / #FAFAF8) ===== */
