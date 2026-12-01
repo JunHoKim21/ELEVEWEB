@@ -1,0 +1,139 @@
+@charset "utf-8";@media screen and (max-width: 1440px) {
+.sub_visual .bg_img_box .txt_box .txt br {display: none;}
+}
+@media screen and (max-width: 1240px) {
+.sub_visual .tit_wrap .tit {font-size: var(--h1);}
+
+    .sub_visual .bg_img_box .txt_box .number_txt .num strong {font-size: 12rem;}  
+
+    
+    .insight_list_box ul {grid-template-columns: repeat(3, minmax(0, 1fr));}
+
+    .com_field_cont {padding: 20px;}
+}
+@media screen and (max-width: 1024px) {
+    .sg_partner_list > li {grid-template-columns: repeat(1,minmax(0,1fr));}
+    .insight_list_box ul {grid-template-columns: repeat(2, minmax(0, 1fr));}
+
+    
+    .svc_page .cont_box .com_field_cont .txt br{display: none;}
+}
+@media screen and (max-width: 768px) {
+.com_basic_btn {padding: 0 1em; height: 3.4em; min-width: 9em;}
+
+    .sub_visual {margin-top: 40px;}
+
+    .sub_visual .lnb{font-size: var(--p4);}
+
+    .about_page .bg_sect .txt_wrap .txt_box .txt{font-size: var(--p3);}
+
+    .about_page .bg_sect2 .cont_wrap > .cont{align-items: flex-start;}
+    .about_page .bg_sect2 .txt_box{width: 100%; padding: 10lvh var(--inPd) 0;}
+    
+    .sub_visual .tit_wrap .sub_tit {margin-top: 80px;}
+    .sub_visual .bg_img_box {margin-top: 80px; }
+    
+    .sub_visual .bg_img_box .txt_box .txt {font-size: var(--p1); margin: 20px auto; width: 80%;}
+    
+    .sub_tit_box .txt {margin-top: 10px;}
+    .about_page .solution_sect .cont_box{margin-top: var(--contMt);}
+
+    .about_page .bg_sect .txt_wrap .txt_box {justify-content: flex-start; padding-top: 10lvh;}
+    .sg_partner_list > li .img {border-radius: var(--radius);}
+
+    .sub_visual .row_img { border-radius: var(--radius2); padding-top: max(40%,160px);}
+
+    .consult_page .seq_sect .txt_cont .bg {width: 18%; padding-top: 18%; right: 5%;}
+
+    .consult_page .form_box .cont {display: block;}
+
+    .com_field_cont {padding: 30px 20px;}
+
+    
+    .svc_page .cont_box{gap: 15px;}
+    .svc_page .cont_box .com_field_cont{padding: 4rem;}
+}
+@media screen and (max-width: 600px) {
+
+    .sub_visual .tit_wrap .sub_tit br {display: none;}
+
+    .sub_tit_box .desc {margin-bottom: 10px;}
+    .sub_tit_box .txt br {display: none;}
+    
+    .about_page .bg_sect .txt_wrap .txt_box { right: auto; left: 0; width: 100%; white-space:unset;}
+    .about_page .bg_sect .txt_wrap .txt_box .tit {font-size: var(--h3);}
+    .about_page .bg_sect .txt_wrap .txt_box .txt br,
+    .about_page .bg_sect .txt_wrap .txt_box .tit br {display: none;}
+
+    .about_page .bg_sect2 .txt_box .tit {font-size: var(--h3);}
+    .about_page .bg_sect2 .txt_box .tit br,
+    .about_page .bg_sect2 .txt_box .txt br{display: none;}
+
+    .sub_visual .bg_img_box .txt_box .txt {width: 90%;}
+
+    .com_field_cont .arr_ico_box .arr_ico {width: 2.5em; height: 2.5em;} 
+
+    .sub_visual .bg_img_box .txt_box .number_txt {margin-top: 8rem;}
+    .sub_visual .bg_img_box .txt_box .number_txt .num {font-size: var(--p1);}
+    .sub_visual .bg_img_box .txt_box .number_txt .num strong {font-size: 8rem;}
+
+    .team_page .sect .sect_tit .txt br {display: none;}
+
+    .sg_partner_list {gap: 40px 15px;}
+    .sg_partner_list > li {gap: 20px; height: 100%; display: flex; flex-direction: column;}
+    .sg_partner_list > li .info_box {display: flex; flex-direction: column; flex: 1; width: 100%;}
+    .sg_partner_list > li .info_box .info_txt {margin-bottom: 20px;}
+    .sg_partner_list > li .info_box .info_txt li {font-size: var(--p4);}
+    .sg_partner_list > li .info_box .info_txt li + li {margin-top: 5px;}
+    .sg_partner_list > li .info_box .name_txt .desc {font-size: var(--p4);}
+    .sg_partner_list > li .info_box .btn_wrap {padding-top: 20px; margin-top: auto;}
+
+    .team_view_page .prfile_cont {margin-top: -40px;}
+    .team_view_page .prfile_cont .cont_box .top_box {flex-direction: column; align-items: flex-start;}
+
+    .team_view_page .link_cont_box {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 40px;}
+    .team_view_page .link_cont_box .cont {padding: 15px 20px; border-radius: var(--radius);}
+    .team_view_page .link_cont_box .cont + .cont {margin-left: 0;}
+
+    .team_view_page .prfile_cont .img_box .box {padding-right: 15px; padding-bottom: 10px; aspect-ratio: 100 / 30; border-radius: var(--radius);}
+    .team_view_page .prfile_cont .img_box .box .bg_txt {width: 50%; }
+    .team_view_page .prfile_cont .img_box .box .info {position: absolute; left: 0; bottom: -10px; transform: translateY(100%); font-size: var(--p4); }
+    .team_view_page .prfile_cont .img_box .box .info li {color: #1c1c1c;}
+    .team_view_page .prfile_cont .img_box .box .info li .ico {background-color: var(--gray_bg);}
+    .team_view_page .prfile_cont .img_box .box .info li .ico svg {width: 0.8em;}
+    .team_view_page .prfile_cont .img_box .box .info li .ico svg path {fill: var(--navy)}
+    .team_view_page .prfile_cont .cont_box .top_box {margin-top: 60px;}
+    
+
+    .consult_page .seq_sect .txt_cont {padding: 30px;}
+    .consult_page .seq_sect .txt_cont .com_dot_list {margin-top: 15px;}
+    .consult_page .seq_sect .txt_cont .com_dot_list li + li {margin-top: 5px;}
+    .consult_page .seq_sect .txt_cont .com_dot_list br {display: none;}
+    .consult_page .seq_sect .txt_cont .bg {width: 30%; padding-top: 30%; bottom: 10%; right: 10%; top: auto; transform:none;}
+    .consult_page .seq_sect .txt_cont .bg::before {content: ""; position: absolute; right: 50%; bottom: 50%; width: 100%; height: 100%; 
+        background: radial-gradient(circle,rgba(0, 49, 71, 1) 50%, rgba(255, 255, 255, 0) 100%); z-index: 1;
+    }
+
+    .consult_page .chapter .cont_box {display: grid; grid-template-columns: repeat(2,minmax(0,1fr));}
+    .consult_page .chapter .cont_box .cont:nth-child(2n - 1) {border-left: none;}
+    .consult_page .chapter .cont_box .cont:nth-child(n+3) {border-top: 1px solid var(--gray_bor); padding-top: 20px;}
+    .consult_page .chapter .cont_box .cont:nth-child(-n+2) {padding-bottom: 20px;}
+    .consult_page .chapter .cont_box .cont .txt_box {margin-top: 15px;}
+    .consult_page .chapter .cont_box .cont .txt_box .txt {margin-top: 5px; line-height: 1.5;}
+
+    .insight_list_box ul {grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 30px;}
+
+    .cases_page .page_tit .txt br {display: none;}
+
+    .team_view_page .prfile_cont .cont_box .txt_cont .txt br {display: none;}
+    
+
+    
+    .svc_page .cont_box{grid-template-columns: repeat(1, minmax(0, 1fr));}
+
+    .sub_visual .bg_img_box .txt_wrap .logo_box svg{height: 25rem;}
+    .sub_visual .bg_img_box .txt_box{margin-top: 0;}
+}
+@media screen and (max-width: 375px) {
+.com_field_cont .tit{font-size: 16px;}
+}
