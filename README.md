@@ -35,9 +35,9 @@ Vercel에서 사이트별로 프로젝트를 만들고 **Root Directory**를 해
 
 | 환경변수 | 설명 |
 | --- | --- |
-| `RESEND_API_KEY` | 견적 문의 메일 발송용 Resend API 키 (필수) |
-| `INQUIRY_TO_EMAIL` | 문의 수신 주소 (선택, 기본값: 대표 이메일) |
-| `INQUIRY_FROM_EMAIL` | 발신 주소 (선택, 도메인 인증 후 지정) |
+| `GMAIL_USER` | 문의 메일 발송 Gmail 주소 (필수) |
+| `GMAIL_APP_PASSWORD` | Google 계정 앱 비밀번호 16자리 (필수) |
+| `INQUIRY_TO_EMAIL` | 문의 수신 주소 (선택, 기본값: `GMAIL_USER`) |
 
 ## 기타 폴더
 `docs/` 기획·운영 문서 · `brand/` 로고·브랜드 가이드 · `img/` 원본 이미지 · `포트폴리오 사이트 회사정보/` 가상 브랜드 기획서

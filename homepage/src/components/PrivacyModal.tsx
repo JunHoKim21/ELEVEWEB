@@ -69,7 +69,19 @@ export default function PrivacyModal({ open, onClose }: PrivacyModalProps) {
           </div>
 
           <div>
-            <h3>제4조 (개인정보 보호책임자)</h3>
+            <h3>제4조 (개인정보 처리 위탁 및 국외 이전)</h3>
+            <p>
+              문의 접수 내용을 담당자 메일함으로 전달 · 보관하기 위해 아래와 같이
+              처리를 위탁합니다.
+              <br />
+              수탁자: Google LLC (Gmail) · 이전 국가: 미국 · 이전 항목: 문의 폼에
+              입력하신 정보 · 이전 시기: 문의 접수 시 네트워크를 통해 전송 · 보유
+              기간: 제3조와 동일
+            </p>
+          </div>
+
+          <div>
+            <h3>제5조 (개인정보 보호책임자)</h3>
             <p>
               책임자: {COMPANY_INFO.ceo} ({COMPANY_INFO.brandKo} 대표)
               <br />

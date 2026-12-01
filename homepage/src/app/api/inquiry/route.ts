@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 /**
- * 견적·상담 문의 접수 → 운영자 메일 발송 (Resend)
+ * 견적·상담 문의 접수 → 운영자 메일 발송 (Gmail SMTP · 앱 비밀번호)
  *
  * 환경변수
- * - RESEND_API_KEY   : Resend API 키 (필수, 운영 환경)
- * - INQUIRY_TO_EMAIL : 문의 수신 주소 (기본값: elevewebpage@gmail.com)
- * - INQUIRY_FROM_EMAIL : 발신 주소 (기본값: Resend 테스트 발신 주소. 도메인 인증 후 교체)
+ * - GMAIL_USER         : 발신 Gmail 주소 (필수, 운영 환경)
+ * - GMAIL_APP_PASSWORD : Google 계정 앱 비밀번호 16자리 (필수, 운영 환경)
+ * - INQUIRY_TO_EMAIL   : 문의 수신 주소 (선택, 기본값: GMAIL_USER)
  *
  * 메일 발송에 실패하면 고객에게 성공으로 표시하지 않고, 카카오톡·이메일 대체 경로를 안내한다.
  */
+
+export const runtime = "nodejs";
 
 interface InquiryPayload {
   name?: string;
@@ -26,8 +29,6 @@ interface InquiryPayload {
   website?: string;
 }
 
-const TO_EMAIL = process.env.INQUIRY_TO_EMAIL || "elevewebpage@gmail.com";
-const FROM_EMAIL = process.env.INQUIRY_FROM_EMAIL || "ELEVEWEB 문의 <onboarding@resend.dev>";
 
 const clip = (v: string | undefined, max: number) => (v ?? "").trim().slice(0, max);
 
@@ -126,36 +127,40 @@ export async function POST(request: Request) {
 
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n[문의 내용]\n${message}`;
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    // 로컬 개발: 키 없이도 폼 흐름을 확인할 수 있게 로그만 남기고 성공 처리
+  const gmailUser = process.env.GMAIL_USER;
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  if (!gmailUser || !gmailPass) {
+    // 로컬 개발: 계정 정보 없이도 폼 흐름을 확인할 수 있게 로그만 남기고 성공 처리
     if (process.env.NODE_ENV !== "production") {
       console.info("[ELEVEWEB Inquiry - DEV, mail not sent]", subject, "\n" + text);
       return NextResponse.json({ ok: true, referenceId });
     }
-    console.error("[ELEVEWEB Inquiry] RESEND_API_KEY is not set — inquiry NOT delivered", referenceId);
+    console.error("[ELEVEWEB Inquiry] GMAIL_USER / GMAIL_APP_PASSWORD not set — inquiry NOT delivered", referenceId);
     return fallback(503);
   }
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: FROM_EMAIL,
-        to: [TO_EMAIL],
-        subject,
-        html,
-        text,
-        ...(email ? { reply_to: email } : {}),
-      }),
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: gmailUser, pass: gmailPass },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
-    if (!res.ok) {
-      console.error("[ELEVEWEB Inquiry] Resend error", res.status, await res.text().catch(() => ""), referenceId);
-      return fallback(502);
-    }
+    await transporter.sendMail({
+      from: `"ELEVEWEB 홈페이지 문의" <${gmailUser}>`,
+      to: process.env.INQUIRY_TO_EMAIL || gmailUser,
+      subject,
+      html,
+      text,
+      ...(email ? { replyTo: email } : {}),
+    });
   } catch (err) {
-    console.error("[ELEVEWEB Inquiry] Resend request failed", err, referenceId);
+    const code = (err as { code?: string; responseCode?: number })?.code ?? "";
+    const rc = (err as { responseCode?: number })?.responseCode ?? "";
+    console.error("[ELEVEWEB Inquiry] Gmail send failed", code, rc, referenceId);
     return fallback(502);
   }
 
