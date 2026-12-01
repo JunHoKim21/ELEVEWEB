@@ -12,9 +12,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// 포트폴리오용 가상 브랜드: 기본 noindex (ALLOW_INDEX=true일 때만 색인 허용)
+const ALLOW_INDEX = process.env.ALLOW_INDEX === "true";
+
 export const metadata: Metadata = {
   title: siteContent.meta.title,
   description: siteContent.meta.description,
+  robots: ALLOW_INDEX
+    ? { index: true, follow: true }
+    : { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 const jsonLd = {
@@ -22,6 +28,7 @@ const jsonLd = {
   "@type": "HomeAndConstructionBusiness",
   name: siteContent.brand.ko,
   alternateName: siteContent.brand.en,
+  disambiguatingDescription: "포트폴리오용 가상 브랜드 (CONCEPT / R&D) — 실존 업체가 아닙니다.",
   description: siteContent.meta.description,
   email: siteContent.brand.email,
   telephone: siteContent.brand.phone,
