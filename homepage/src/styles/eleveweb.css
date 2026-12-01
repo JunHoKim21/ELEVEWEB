@@ -1652,6 +1652,41 @@ video {
   font-size: 14px;
 }
 
+.ev_form_fallback {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ev_form_fallback a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.ev_form_fallback a:hover {
+  border-color: #991b1b;
+}
+
+/* 봇 차단용 허니팟: 화면·스크린리더 모두에서 숨김 */
+.ev_hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .ev_form_success {
   padding: 28px 24px;
   border-radius: 12px;

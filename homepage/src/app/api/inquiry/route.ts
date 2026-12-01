@@ -1,5 +1,16 @@
 import { NextResponse } from "next/server";
 
+/**
+ * 견적·상담 문의 접수 → 운영자 메일 발송 (Resend)
+ *
+ * 환경변수
+ * - RESEND_API_KEY   : Resend API 키 (필수, 운영 환경)
+ * - INQUIRY_TO_EMAIL : 문의 수신 주소 (기본값: elevewebpage@gmail.com)
+ * - INQUIRY_FROM_EMAIL : 발신 주소 (기본값: Resend 테스트 발신 주소. 도메인 인증 후 교체)
+ *
+ * 메일 발송에 실패하면 고객에게 성공으로 표시하지 않고, 카카오톡·이메일 대체 경로를 안내한다.
+ */
+
 interface InquiryPayload {
   name?: string;
   company?: string;
@@ -11,94 +22,142 @@ interface InquiryPayload {
   message?: string;
   privacyAgreed?: boolean;
   sensitiveAgreed?: boolean;
+  /** 허니팟: 사람에게는 보이지 않는 필드. 값이 있으면 봇으로 간주 */
+  website?: string;
+}
+
+const TO_EMAIL = process.env.INQUIRY_TO_EMAIL || "elevewebpage@gmail.com";
+const FROM_EMAIL = process.env.INQUIRY_FROM_EMAIL || "ELEVEWEB 문의 <onboarding@resend.dev>";
+
+const clip = (v: string | undefined, max: number) => (v ?? "").trim().slice(0, max);
+
+const escapeHtml = (v: string) =>
+  v
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+function bad(error: string) {
+  return NextResponse.json({ ok: false, error }, { status: 400 });
+}
+
+function fallback(status: number) {
+  return NextResponse.json(
+    {
+      ok: false,
+      fallback: true,
+      error:
+        "일시적인 오류로 문의가 전송되지 않았습니다. 번거로우시겠지만 카카오톡 또는 이메일로 문의해 주세요.",
+    },
+    { status }
+  );
 }
 
 export async function POST(request: Request) {
+  let body: InquiryPayload;
   try {
-    const body = (await request.json()) as InquiryPayload;
-
-    const name = body.name?.trim() ?? "";
-    const contact = body.contact?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const message = body.message?.trim() ?? "";
-
-    if (name.length < 2) {
-      return NextResponse.json(
-        { ok: false, error: "성함 또는 담당자명을 2자 이상 입력해 주세요." },
-        { status: 400 }
-      );
-    }
-
-    const phoneDigits = contact.replace(/[^0-9]/g, "");
-    if (phoneDigits.length < 9 || phoneDigits.length > 12) {
-      return NextResponse.json(
-        { ok: false, error: "연락처 형식을 확인해 주세요." },
-        { status: 400 }
-      );
-    }
-
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { ok: false, error: "이메일 주소를 확인해 주세요." },
-        { status: 400 }
-      );
-    }
-
-    if (message.length < 10) {
-      return NextResponse.json(
-        { ok: false, error: "문의 내용을 10자 이상 입력해 주세요." },
-        { status: 400 }
-      );
-    }
-
-    if (!body.privacyAgreed) {
-      return NextResponse.json(
-        { ok: false, error: "필수 개인정보 수집·이용 동의가 필요합니다." },
-        { status: 400 }
-      );
-    }
-
-    const now = new Date();
-    const datePart = now.toISOString().slice(0, 10).replace(/-/g, "");
-    const randomPart = Math.floor(1000 + Math.random() * 9000);
-    const referenceId = `EV-${datePart}-${randomPart}`;
-
-    const inquiryRecord = {
-      referenceId,
-      receivedAt: now.toISOString(),
-      name,
-      company: body.company?.trim() || "-",
-      contact,
-      email: email || "-",
-      industry: body.industry?.trim() || "-",
-      plan: body.plan?.trim() || "-",
-      referenceUrl: body.referenceUrl?.trim() || "-",
-      sensitiveAgreed: Boolean(body.sensitiveAgreed),
-      message,
-    };
-
-    const webhookUrl = process.env.INQUIRY_WEBHOOK_URL;
-    if (webhookUrl) {
-      await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inquiryRecord),
-      }).catch((webhookErr: unknown) => {
-        console.error("[ELEVEWEB Inquiry Webhook Error]", webhookErr);
-      });
-    }
-
-    console.info("[ELEVEWEB Inquiry Received]", JSON.stringify(inquiryRecord));
-
-    return NextResponse.json({
-      ok: true,
-      referenceId,
-    });
-  } catch (error) {
-    console.error("[ELEVEWEB Inquiry API Error]", error);
-    return NextResponse.json(
-      { ok: false, error: "요청 처리 중 오류가 발생했습니다." },
-      { status: 500 }
-    );
+    body = (await request.json()) as InquiryPayload;
+  } catch {
+    return bad("요청 형식이 올바르지 않습니다.");
   }
+
+  // 봇이 채운 허니팟은 성공처럼 응답하고 조용히 버린다
+  if (body.website && body.website.trim() !== "") {
+    return NextResponse.json({ ok: true, referenceId: "EV-RECEIVED" });
+  }
+
+  const name = clip(body.name, 50);
+  const company = clip(body.company, 100);
+  const contact = clip(body.contact, 30);
+  const email = clip(body.email, 120);
+  const industry = clip(body.industry, 60);
+  const plan = clip(body.plan, 80);
+  const referenceUrl = clip(body.referenceUrl, 500);
+  const message = clip(body.message, 3000);
+
+  if (name.length < 2) return bad("성함 또는 담당자명을 2자 이상 입력해 주세요.");
+
+  const phoneDigits = contact.replace(/[^0-9]/g, "");
+  if (phoneDigits.length < 9 || phoneDigits.length > 12) return bad("연락처 형식을 확인해 주세요.");
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("이메일 주소를 확인해 주세요.");
+
+  if (message.length < 10) return bad("문의 내용을 10자 이상 입력해 주세요.");
+
+  if (!body.privacyAgreed) return bad("필수 개인정보 수집·이용 동의가 필요합니다.");
+
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const datePart = kst.toISOString().slice(0, 10).replace(/-/g, "");
+  const referenceId = `EV-${datePart}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const receivedAt = kst.toISOString().slice(0, 16).replace("T", " ") + " (KST)";
+
+  const rows: [string, string][] = [
+    ["접수번호", referenceId],
+    ["접수시각", receivedAt],
+    ["담당자", name],
+    ["병원명 / 기업명", company || "-"],
+    ["연락처", contact],
+    ["이메일", email || "-"],
+    ["업종", industry || "-"],
+    ["희망 패키지", plan || "-"],
+    ["참고 사이트", referenceUrl || "-"],
+    ["민감정보 동의", body.sensitiveAgreed ? "동의" : "미동의"],
+  ];
+
+  const subject = `[일레브웹 문의] ${name} · ${industry || "업종 미선택"} · ${(plan || "패키지 미선택").split(" ")[0]}`;
+
+  const html = `<div style="font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif;max-width:640px;color:#141518">
+  <h2 style="margin:0 0 16px;font-size:20px">새 견적·상담 문의가 접수되었습니다</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    ${rows
+      .map(
+        ([k, v]) =>
+          `<tr><th style="width:130px;padding:10px 12px;background:#F4F6F9;border-bottom:1px solid #E8EEF5;text-align:left;font-weight:600">${escapeHtml(k)}</th><td style="padding:10px 12px;border-bottom:1px solid #E8EEF5">${escapeHtml(v)}</td></tr>`
+      )
+      .join("")}
+  </table>
+  <h3 style="margin:24px 0 8px;font-size:15px">문의 내용</h3>
+  <div style="white-space:pre-wrap;line-height:1.7;padding:14px 16px;background:#FAFAF8;border:1px solid #E8EEF5;border-radius:8px;font-size:14px">${escapeHtml(message)}</div>
+  <p style="margin-top:20px;font-size:12px;color:#6B7280">고객 이메일을 남긴 경우 이 메일에 바로 답장하면 고객에게 전달됩니다. · ELEVEWEB 홈페이지 자동 발송</p>
+</div>`;
+
+  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n[문의 내용]\n${message}`;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    // 로컬 개발: 키 없이도 폼 흐름을 확인할 수 있게 로그만 남기고 성공 처리
+    if (process.env.NODE_ENV !== "production") {
+      console.info("[ELEVEWEB Inquiry - DEV, mail not sent]", subject, "\n" + text);
+      return NextResponse.json({ ok: true, referenceId });
+    }
+    console.error("[ELEVEWEB Inquiry] RESEND_API_KEY is not set — inquiry NOT delivered", referenceId);
+    return fallback(503);
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: FROM_EMAIL,
+        to: [TO_EMAIL],
+        subject,
+        html,
+        text,
+        ...(email ? { reply_to: email } : {}),
+      }),
+    });
+    if (!res.ok) {
+      console.error("[ELEVEWEB Inquiry] Resend error", res.status, await res.text().catch(() => ""), referenceId);
+      return fallback(502);
+    }
+  } catch (err) {
+    console.error("[ELEVEWEB Inquiry] Resend request failed", err, referenceId);
+    return fallback(502);
+  }
+
+  return NextResponse.json({ ok: true, referenceId });
 }

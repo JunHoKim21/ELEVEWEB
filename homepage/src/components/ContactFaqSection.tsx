@@ -33,6 +33,8 @@ export default function ContactFaqSection({
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [showFallback, setShowFallback] = useState(false);
+  const [website, setWebsite] = useState(""); // 허니팟(봇 차단용, 화면에 보이지 않음)
   const [referenceId, setReferenceId] = useState("");
 
   useEffect(() => {
@@ -47,6 +49,7 @@ export default function ContactFaqSection({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg("");
+    setShowFallback(false);
     setSubmitting(true);
 
     try {
@@ -64,16 +67,19 @@ export default function ContactFaqSection({
           message,
           privacyAgreed,
           sensitiveAgreed,
+          website,
         }),
       });
       const data = (await res.json()) as {
         ok: boolean;
         referenceId?: string;
         error?: string;
+        fallback?: boolean;
       };
 
       if (!res.ok || !data.ok) {
         setErrorMsg(data.error || "문의 접수 중 오류가 발생했습니다.");
+        setShowFallback(Boolean(data.fallback) || res.status >= 500);
       } else {
         setReferenceId(data.referenceId || "접수 완료");
         setName("");
@@ -86,7 +92,8 @@ export default function ContactFaqSection({
         setSensitiveAgreed(false);
       }
     } catch {
-      setErrorMsg("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      setErrorMsg("네트워크 오류로 문의가 전송되지 않았습니다. 잠시 후 다시 시도하시거나 카카오톡 또는 이메일로 문의해 주세요.");
+      setShowFallback(true);
     } finally {
       setSubmitting(false);
     }
@@ -344,9 +351,33 @@ export default function ContactFaqSection({
                   </div>
                 </div>
 
+                {/* 허니팟: 사람에게는 보이지 않고 봇만 채우는 필드 */}
+                <div className="ev_hp" aria-hidden="true">
+                  <label htmlFor="inq-website">Website</label>
+                  <input
+                    id="inq-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 {errorMsg && (
                   <div className="ev_form_error" role="alert">
                     {errorMsg}
+                    {showFallback && (
+                      <div className="ev_form_fallback">
+                        <a href={COMPANY_INFO.kakaoUrl} target="_blank" rel="noopener noreferrer">
+                          카카오톡으로 문의
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                        <a href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent("[홈페이지 견적 문의]")}`}>
+                          이메일로 문의 ({COMPANY_INFO.email})
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
