@@ -5,8 +5,8 @@ export const COMPANY_INFO = {
   bizNo: "449-14-03005",
   email: "elevewebpage@gmail.com",
   operationMode: "100% 비대면 온라인 스튜디오 (전국 지원)",
-  taxInfo: "일반과세자 · 전자세금계산서 100% 발행 · 정부 바우처 증빙 지원",
-  responseSla: "영업일 기준 24시간 내 실무자 직접 회신",
+  taxInfo: "일반과세자 · 전자세금계산서 100% 발행 · 지원사업 증빙 서류 발급",
+  responseSla: "영업일 기준 24시간 내 제작 책임자 직접 회신",
   kakaoUrl: "https://pf.kakao.com/_AqlvX/chat",
   copyright: "ⓒ 2026 ELEVEWEB. ALL RIGHTS RESERVED.",
 };
@@ -25,8 +25,8 @@ export const HEADER_NAV: NavItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  srTitle: "하청 없는 실무진 직접 제작 웹 스튜디오 일레브웹(ELEVEWEB)",
-  eyebrowBefore: "하청 없는 실무진 직접 제작 · ",
+  srTitle: "하청 없는 직접 제작 웹 스튜디오 일레브웹(ELEVEWEB)",
+  eyebrowBefore: "하청 없는 직접 제작 · ",
   eyebrowStrong: "라이브 웹 1차 검수",
   eyebrowAfter: " 스튜디오",
   displayLine1: "WEB STUDIO",
@@ -42,34 +42,34 @@ export const MARQUEE_ITEMS = [
   "법무·세무 전문직 스튜디오",
   "인테리어·건축 포트폴리오",
   "B2B 브랜드 리뉴얼",
-  "외주 하청 없는 실무진 직접 제작",
-  "라이브 웹 1차 검수 · 미확정 시 100% 환불",
+  "외주 하청 없는 직접 제작",
+  "라이브 웹 1차 검수 · 단계별 투명 정산",
   "임대형 종속 없는 100% 독립 소유권",
-  "의료법 제56조 · 개인정보 분리 동의",
+  "의료광고 가이드라인 반영 · 개인정보 분리 동의",
   "SEO · AI 검색(GEO) 기본 탑재",
-  "오픈 후 6개월 무상 A/S",
+  "오픈 후 6개월 무상 하자보수",
 ];
 
 export const STANDARD_CARDS = [
   {
     index: "01",
     tag: "DIRECT EXECUTION",
-    title: "외주 하청 없는 실무진 직접 제작",
-    desc: "기획·디자인·개발 전 과정을 하청 없이 실무진이 직접 수행해 커뮤니케이션 왜곡과 품질 편차를 차단합니다.",
+    title: "외주 하청 없는 직접 제작",
+    desc: "기획부터 개발까지 제작 책임자가 하청 없이 직접 수행해 커뮤니케이션 왜곡과 품질 편차를 차단합니다.",
     image: "/media/standard-card-1.png",
   },
   {
     index: "02",
     tag: "LIVE WEB REVIEW",
     title: "정적 JPG 대신 '라이브 웹' 1차 검수",
-    desc: "실제 PC·모바일 브라우저 테스트 URL로 1차 시안을 검수하며, 1차 시안 확정 전 취소 시 100% 환불을 보장합니다.",
+    desc: "실제 PC·모바일 브라우저 테스트 URL로 1차 시안을 직접 확인하고 결정하며, 단계별 정산 기준을 계약서에 명시합니다.",
     image: "/media/standard-card-2.png",
   },
   {
     index: "03",
     tag: "100% OWNERSHIP",
     title: "임대형 종속 없는 독립 소유권 & 경량 CMS",
-    desc: "월 구독료나 기능 제약 없이 소스·도메인·서버 소유권을 100% 귀속시키며, 관리비 없는 경량 관리자를 제공합니다.",
+    desc: "월 구독료나 기능 제약 없이 소스·도메인·서버 소유권을 100% 귀속시키며, 표준 기술 기반이라 어떤 개발자든 이어서 관리할 수 있습니다.",
     image: "/media/standard-card-3.png",
   },
 ];
@@ -102,21 +102,21 @@ export const COMMON_INCLUDED_ITEMS = [
   },
   {
     num: "06",
-    title: "오픈 후 6개월 무상 A/S",
-    desc: "제작 오류 기준 6개월 무상 유지보수 지원으로 안정적인 초기 운영 보장",
+    title: "6개월 무상 하자보수",
+    desc: "제작 오류 6개월 무상 수정 + 오픈 후 1개월 콘텐츠 교체 지원으로 안정적인 초기 운영",
   },
 ];
 
 export const WHY_CARDS = [
   {
     num: "01",
-    title: "외주 하청 없는 실무진 직접 제작",
-    desc: "영업 대행이나 재하청 없이 기획·디자인·프론트엔드·백엔드 실무진이 직접 소통하고 구현합니다.",
+    title: "제작 책임자와 직접 소통",
+    desc: "영업 담당이나 PM을 거치지 않고, 기획부터 개발까지 책임지는 제작자와 직접 소통하며 재하청 없이 구현합니다.",
   },
   {
     num: "02",
-    title: "라이브 웹 1차 검수 & 100% 환불 보장",
-    desc: "정적 시안 이미지 대신 실제 구동되는 테스트 URL로 검수하며, 1차 확정 전 취소 요청 시 100% 환불합니다.",
+    title: "라이브 웹 1차 검수 & 투명 정산",
+    desc: "정적 시안 이미지 대신 실제 구동되는 테스트 URL로 검수하며, 제작사 귀책 시 미완료분을 환불하는 단계별 정산 기준을 적용합니다.",
   },
   {
     num: "03",
@@ -125,8 +125,8 @@ export const WHY_CARDS = [
   },
   {
     num: "04",
-    title: "업종별 컴플라이언스 & GEO 기본 탑재",
-    desc: "의료법 제56조 광고 주의 기준과 개인정보·민감정보 분리 동의 UI, AI 검색(GEO) 구조화 데이터를 기본 설계합니다.",
+    title: "업종별 가이드라인 반영 & GEO 기본 탑재",
+    desc: "의료광고 가이드라인을 반영한 정보 구조와 개인정보·민감정보 분리 동의 UI, AI 검색(GEO) 구조화 데이터를 기본 설계합니다.",
   },
 ];
 
@@ -151,7 +151,7 @@ export const RD_PORTFOLIO_ITEMS: RdPortfolioItem[] = [
     summary:
       "중앙 로고 분할 헤더와 절제된 아이보리 톤으로 전문의 중심 진료 신뢰를 설계한 피부과 라이브 사이트입니다.",
     points: [
-      "의료법 제45조 비급여 고지 · 제56조 광고 기준 반영",
+      "비급여 진료비용 고지 · 의료광고 가이드라인 반영 구조",
       "일반 · 민감정보 분리 동의 진료 예약 폼",
       "MedicalClinic · FAQ 구조화 데이터(GEO) 탑재",
     ],
@@ -195,7 +195,6 @@ export interface PackagePlan {
   tier: string;
   subtitle: string;
   recommended?: boolean;
-  regularPrice: string;
   launchPrice: string;
   duration: string;
   pages: string;
@@ -208,11 +207,10 @@ export const PACKAGE_PLANS: PackagePlan[] = [
     id: "standard",
     tier: "STANDARD",
     subtitle: "브랜드 소개형",
-    regularPrice: "3,300,000원",
     launchPrice: "2,750,000원",
     duration: "약 3주",
     pages: "5~7P",
-    revisions: "수정 2회",
+    revisions: "수정 2회 (취합 기준)",
     highlights: [
       "PC·태블릿·모바일 반응형 맞춤 구축",
       "문의 폼 및 실시간 알림 연동",
@@ -225,32 +223,30 @@ export const PACKAGE_PLANS: PackagePlan[] = [
     tier: "DELUXE",
     subtitle: "관리자 연동형",
     recommended: true,
-    regularPrice: "4,950,000원",
     launchPrice: "3,960,000원",
     duration: "약 4~5주",
     pages: "10P",
-    revisions: "수정 3회",
+    revisions: "수정 3회 (취합 기준)",
     highlights: [
       "STANDARD 전체 포함",
       "별도 월 관리비 없는 경량 관리자 페이지(CMS)",
       "게시판·포트폴리오·공지/문의 내역 직접 관리",
-      "업종별 컴플라이언스·분리 동의 UI 기본 설계",
+      "업종별 가이드라인 반영 · 분리 동의 UI 기본 설계",
     ],
   },
   {
     id: "premium",
     tier: "PREMIUM",
     subtitle: "맞춤 기능·확장형",
-    regularPrice: "7,700,000원",
     launchPrice: "6,490,000원~",
     duration: "약 6~8주",
     pages: "15P+",
-    revisions: "수정 5회",
+    revisions: "수정 5회 (취합 기준)",
     highlights: [
       "DELUXE 전체 포함",
       "다국어·예약·외부 API 연동 등 전용 맞춤 기능",
       "복합 콘텐츠 아키텍처 및 고도화 인터랙션 설계",
-      "전담 실무진 밀착 QA 및 초기 안정화 지원",
+      "제작 책임자 밀착 QA 및 초기 안정화 지원",
     ],
   },
 ];
@@ -269,7 +265,7 @@ export const PROCESS_STEPS = [
   {
     step: "03",
     title: "1차 라이브 웹 시안 제작 및 검수",
-    desc: "정적 이미지가 아닌 실제 PC·모바일 테스트 URL로 검수합니다. (1차 확정 전 취소 시 100% 환불)",
+    desc: "정적 이미지가 아닌 실제 PC·모바일 테스트 URL로 검수하고, 전체 톤과 레이아웃 방향을 이 단계에서 확정합니다.",
   },
   {
     step: "04",
@@ -292,19 +288,20 @@ export const CLIENT_PREP_ITEMS = [
 
 export const GUARANTEE_CONTENT = {
   backdrop: "/media/trust-backdrop.png",
-  eyebrow: "100% REFUND GUARANTEE BEFORE FIRST SIGN-OFF",
+  eyebrow: "SEE IT LIVE BEFORE YOU DECIDE",
   title: "1차 라이브 웹 시안을 직접 보고 결정하세요.",
   subtitle:
-    "실제 브라우저에서 동작하는 테스트 URL로 검수하며, 1차 시안 확정 전 취소 요청 시 100% 환불을 보장합니다.",
+    "실제 브라우저에서 동작하는 테스트 URL로 검수합니다. 단계별 정산 기준을 계약서에 투명하게 명시하며, 제작사 귀책 시 미완료분을 환불해 드립니다.",
 };
 
 export const FAQ_ITEMS = [
   {
     id: "faq-1",
-    question: "1차 시안 검수와 100% 환불 보장은 어떻게 적용되나요?",
+    question: "1차 시안 검수와 결제·환불은 어떻게 진행되나요?",
     answers: [
       "일레브웹은 포토샵 JPG 시안 대신 실제 PC·모바일 브라우저에서 스크롤하고 클릭해 볼 수 있는 테스트 URL로 1차 시안을 전달합니다.",
-      "1차 시안을 확인하신 뒤 방향이 맞지 않아 확정 전 취소를 요청하시면 결제 금액을 100% 환불해 드립니다.",
+      "결제는 착수금 30% · 1차 시안 확정 시 40% · 오픈 전 최종 검수 후 30%로 나누어 진행하며, 취소 시점별 정산 기준은 계약서에 명시합니다.",
+      "합의한 일정보다 2주 이상 지연되는 등 제작사 귀책으로 계약이 해지되면, 받은 금액 중 미완료분을 환불하고 완성된 소스를 인도해 드립니다.",
     ],
   },
   {
@@ -319,15 +316,16 @@ export const FAQ_ITEMS = [
     id: "faq-3",
     question: "패키지 가격에 부가세와 세금계산서 발행이 포함되나요?",
     answers: [
-      "안내된 런칭 특가(STANDARD 275만 / DELUXE 396만 / PREMIUM 649만~)는 부가가치세(VAT) 포함 금액이며, 초기 5건 포트폴리오 공개 동의 기준입니다.",
-      "일반과세자 사업자로 전자세금계산서 100% 발행 및 정부 지원사업·바우처 증빙 서류를 지원합니다.",
+      "안내된 런칭가(STANDARD 275만 / DELUXE 396만 / PREMIUM 649만~)는 부가가치세(VAT) 포함 금액이며, 초기 5건 포트폴리오 공개 동의 기준입니다.",
+      "일반과세자 사업자로 전자세금계산서를 100% 발행하며, 정부 지원사업 신청에 필요한 견적서 · 계약서 등 증빙 서류를 발급해 드립니다.",
     ],
   },
   {
     id: "faq-4",
-    question: "오픈 후 유지보수와 무상 A/S 기간은 어떻게 되나요?",
+    question: "오픈 후 무상 하자보수와 유지보수 범위는 어떻게 되나요?",
     answers: [
-      "오픈 후 6개월간 제작 오류 기준 무상 A/S를 기본 제공합니다.",
+      "오픈 후 6개월간 제작 오류(깨짐 · 기능 오작동)를 무상으로 수정하며, 오픈 후 1개월간은 텍스트 · 이미지 단순 교체도 지원합니다.",
+      "디자인 변경, 페이지 · 기능 추가, 이후의 콘텐츠 교체는 하자보수에 포함되지 않으며, 필요 시 월 유지보수 플랜(상담 후 안내)으로 지원합니다.",
       "DELUXE 이상 패키지에는 별도 관리비 없는 경량 관리자 페이지(CMS)와 운영 가이드 PDF가 포함되어 텍스트·이미지·게시물을 직접 수정하실 수 있습니다.",
     ],
   },
@@ -335,8 +333,24 @@ export const FAQ_ITEMS = [
     id: "faq-5",
     question: "병·의원 및 전문직 홈페이지의 법적 기준과 SEO/GEO도 반영되나요?",
     answers: [
-      "네. 의료법 제56조 광고 주의 기준과 개인정보·민감정보(건강정보) 분리 동의 UI를 기본 설계에 반영합니다.",
+      "네. 의료광고 가이드라인을 반영한 정보 구조와 개인정보·민감정보(건강정보) 분리 동의 UI를 기본 설계에 반영합니다. 최종 광고 문구의 법적 검토 책임은 의뢰 기관에 있습니다.",
       "또한 JSON-LD 구조화 데이터, 시맨틱 마크업, 네이버 서치어드바이저·구글 서치콘솔 등록까지 기본으로 지원합니다.",
+    ],
+  },
+  {
+    id: "faq-6",
+    question: "수정은 어떻게 진행되나요?",
+    answers: [
+      "수정 요청을 한 번에 모아 전달해 주시면 1회로 진행합니다. 문구 · 이미지 · 색상 · 배치 조정은 패키지 수정 횟수 안에서 무상이며, 제작 오류 수정은 횟수에 포함되지 않습니다.",
+      "1차 시안 확정 후 디자인 방향 변경이나 페이지 · 기능 추가는 별도 견적으로 안내해 드립니다.",
+    ],
+  },
+  {
+    id: "faq-7",
+    question: "누가 제작하나요?",
+    answers: [
+      "10년 이상 웹 개발 경력의 제작 책임자가 기획 · 디자인 · 개발을 하청 없이 직접 진행하며, 진행 상황은 테스트 URL로 언제든 확인하실 수 있습니다.",
+      "표준 기술(Next.js) 기반으로 제작하고 소스와 계정을 100% 이관해 드리므로, 오픈 이후에도 어떤 개발자든 이어서 관리할 수 있습니다.",
     ],
   },
 ];

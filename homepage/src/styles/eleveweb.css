@@ -1117,9 +1117,10 @@ video {
 }
 
 .ev_plan_regular {
-  font-size: 14px;
-  color: #8a939e;
-  text-decoration: line-through;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-navy);
+  letter-spacing: -0.01em;
 }
 
 .ev_plan_launch {

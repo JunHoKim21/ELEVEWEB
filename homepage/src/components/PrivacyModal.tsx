@@ -44,7 +44,7 @@ export default function PrivacyModal({ open, onClose }: PrivacyModalProps) {
             <h3>제1조 (개인정보의 처리 목적)</h3>
             <p>
               웹사이트 제작 견적 산출, 프로젝트 상담 회신, 계약 및 전자세금계산서
-              발행, 유지보수(6개월 무상 A/S) 이행을 위해서만 개인정보를 처리합니다.
+              발행, 하자보수 및 유지보수 이행을 위해서만 개인정보를 처리합니다.
             </p>
           </div>
 

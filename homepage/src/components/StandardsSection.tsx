@@ -62,7 +62,7 @@ export default function StandardsSection() {
             </h2>
             <p className="ev_section_lead">
               템플릿 찍어내기나 재하청 없이,{" "}
-              <strong>실무진이 직접 기획·디자인·개발</strong>하고{" "}
+              <strong>제작 책임자가 직접 기획·디자인·개발</strong>하고{" "}
               <strong>실제 라이브 웹 검수와 100% 독립 소유권</strong>을
               기준으로 구축합니다.
             </p>

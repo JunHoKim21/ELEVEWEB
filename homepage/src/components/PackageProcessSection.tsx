@@ -43,9 +43,9 @@ export default function PackageProcessSection({
               <h2 id="package-heading">공식 런칭 패키지 안내</h2>
             </div>
             <p>
-              부가가치세(VAT) 포함 · 초기 5건 포트폴리오 공개 동의 한정 런칭
-              특가 기준입니다. 일반과세자 전자세금계산서 100% 발행 및 정부
-              바우처 증빙을 지원합니다.
+              부가가치세(VAT) 포함 · 초기 5건 포트폴리오 공개 동의 한정
+              런칭가입니다. 일반과세자 전자세금계산서 100% 발행 및 지원사업
+              증빙 서류를 발급해 드립니다.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export default function PackageProcessSection({
                   <h3 className="ev_plan_sub">{plan.subtitle}</h3>
 
                   <div className="ev_plan_price_box">
-                    <div className="ev_plan_regular">정상가 {plan.regularPrice}</div>
+                    <div className="ev_plan_regular">런칭가 · 초기 5건 한정</div>
                     <div className="ev_plan_launch">{plan.launchPrice}</div>
                     <div className="ev_plan_meta">
                       <span>{plan.duration}</span>
@@ -127,7 +127,7 @@ export default function PackageProcessSection({
             </div>
             <p>
               100% 비대면 온라인 스튜디오로 전국 어디서나 동일한 품질로
-              진행되며, 영업일 기준 24시간 내 실무자가 직접 회신합니다.
+              진행되며, 영업일 기준 24시간 내 제작 책임자가 직접 회신합니다.
             </p>
           </div>
 

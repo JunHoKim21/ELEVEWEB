@@ -170,7 +170,7 @@ export default function ContactFaqSection({
             <h3>프로젝트 견적·상담 문의</h3>
             <p className="ev_form_sub">
               직통 전화 대신 정확한 기록과 견적 안내를 위해 비대면 폼·카카오톡으로
-              상담하며, 영업일 기준 24시간 내 실무자가 직접 회신합니다.
+              상담하며, 영업일 기준 24시간 내 제작 책임자가 직접 회신합니다.
             </p>
 
             {referenceId ? (
@@ -179,7 +179,7 @@ export default function ContactFaqSection({
                 <p>
                   접수번호: <strong>{referenceId}</strong>
                   <br />
-                  남겨주신 내용을 실무진이 확인한 뒤 영업일 기준 24시간 내
+                  남겨주신 내용을 제작 책임자가 직접 확인한 뒤 영업일 기준 24시간 내
                   연락드리겠습니다.
                 </p>
                 <button
