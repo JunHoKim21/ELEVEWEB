@@ -15,7 +15,7 @@ export default function QuickMenu() {
 
   // 견적 문의 폼이 화면에 보이면 하단 고정 바를 숨겨 입력을 가리지 않는다
   useEffect(() => {
-    const target = document.getElementById("contact-section");
+    const target = document.getElementById("inquiry-form");
     if (!target) return;
     const io = new IntersectionObserver(
       ([entry]) => setHideBar(entry.isIntersecting),
@@ -64,7 +64,7 @@ export default function QuickMenu() {
         </li>
         <li>
           <a
-            href="#contact-section"
+            href="#inquiry-form"
             className="ev_quick_link"
           >
             <Send size={18} />
@@ -98,7 +98,7 @@ export default function QuickMenu() {
         <MessageCircle size={18} />
         <span>카톡 상담</span>
       </a>
-      <a href="#contact-section" className="ev_mobile_cta_form">
+      <a href="#inquiry-form" className="ev_mobile_cta_form">
         <Send size={18} />
         <span>견적 문의</span>
       </a>

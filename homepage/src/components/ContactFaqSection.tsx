@@ -173,7 +173,7 @@ export default function ContactFaqSection({
             </div>
           </div>
 
-          <div className="ev_form_panel">
+          <div className="ev_form_panel" id="inquiry-form">
             <h3>프로젝트 견적·상담 문의</h3>
             <p className="ev_form_sub">
               직통 전화 대신 정확한 기록과 견적 안내를 위해 비대면 폼·카카오톡으로

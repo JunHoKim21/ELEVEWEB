@@ -476,6 +476,10 @@ video {
   display: none;
 }
 
+#inquiry-form {
+  scroll-margin-top: 96px;
+}
+
 /* ===== Layered Section Stack ===== */
 .ev_stack {
   position: relative;

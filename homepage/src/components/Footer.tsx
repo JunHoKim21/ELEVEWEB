@@ -59,7 +59,7 @@ export default function Footer({ onOpenPrivacy }: FooterProps) {
               <h4>CONTACT</h4>
               <ul>
                 <li>
-                  <a href="#contact-section">홈페이지 견적 문의</a>
+                  <a href="#inquiry-form">홈페이지 견적 문의</a>
                 </li>
                 <li>
                   <a

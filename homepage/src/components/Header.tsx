@@ -64,7 +64,7 @@ export default function Header({ headerTheme }: HeaderProps) {
           </nav>
 
           <div className="ev_header_actions">
-            <a href="#contact-section" className="ev_header_cta">
+            <a href="#inquiry-form" className="ev_header_cta">
               견적 문의하기
             </a>
           </div>
@@ -98,7 +98,7 @@ export default function Header({ headerTheme }: HeaderProps) {
         </div>
         <div className="ev_mobile_ctas">
           <a
-            href="#contact-section"
+            href="#inquiry-form"
             className="ev_btn_primary"
             onClick={() => setMobileOpen(false)}
           >

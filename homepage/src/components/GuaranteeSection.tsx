@@ -26,7 +26,7 @@ export default function GuaranteeSection() {
         <h2 id="guarantee-heading">{GUARANTEE_CONTENT.title}</h2>
         <p>{GUARANTEE_CONTENT.subtitle}</p>
         <div className="ev_guarantee_actions">
-          <a href="#contact-section" className="ev_btn_primary">
+          <a href="#inquiry-form" className="ev_btn_primary">
             견적·일정 문의하기
             <ArrowRight size={17} />
           </a>

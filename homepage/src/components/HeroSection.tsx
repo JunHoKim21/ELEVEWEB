@@ -63,7 +63,7 @@ export default function HeroSection({
           <div className="ev_hero_bottom">
             <h2 className="ev_hero_sub">{HERO_CONTENT.subtitle}</h2>
             <div className="ev_hero_ctas">
-              <a href="#contact-section" className="ev_btn_primary">
+              <a href="#inquiry-form" className="ev_btn_primary">
                 프로젝트 문의하기
                 <ArrowRight size={17} />
               </a>

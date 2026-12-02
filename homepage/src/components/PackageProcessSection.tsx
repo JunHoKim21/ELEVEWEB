@@ -20,7 +20,7 @@ export default function PackageProcessSection({
         ? `${tier} — ${subtitle} ★추천 (${launchPrice.replace(",000원", "만원")})`
         : `${tier} — ${subtitle} (${launchPrice.replace(",000원", "만원")})`;
     onSelectPlan(label);
-    const contactEl = document.getElementById("contact-section");
+    const contactEl = document.getElementById("inquiry-form");
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: "smooth" });
     }
