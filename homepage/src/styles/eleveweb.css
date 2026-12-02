@@ -329,6 +329,7 @@ video {
 }
 
 .ev_hero_display {
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(2.85rem, 6.8vw, 6rem);
   font-weight: 600;

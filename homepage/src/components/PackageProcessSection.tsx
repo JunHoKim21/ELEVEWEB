@@ -147,7 +147,7 @@ export default function PackageProcessSection({
             <div className="ev_process_visuals">
               <div className="ev_process_img_box">
                 <img
-                  src="/media/process-workflow.png"
+                  src="/media/process-workflow.webp"
                   alt="일레브웹 실무 워크플로우"
                   loading="eager"
                   decoding="async"
@@ -155,7 +155,7 @@ export default function PackageProcessSection({
               </div>
               <div className="ev_process_img_box">
                 <img
-                  src="/media/process-qa.png"
+                  src="/media/process-qa.webp"
                   alt="PC 및 모바일 반응형 QA 검수"
                   loading="eager"
                   decoding="async"

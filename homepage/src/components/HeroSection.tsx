@@ -48,19 +48,17 @@ export default function HeroSection({
         <div className="ev_hero_scrim" aria-hidden="true" />
 
         <div className="ev_hero_content" style={{ opacity: contentOpacity }}>
-          <h1 className="ev_sr_only" id="hero-heading">
-            {HERO_CONTENT.srTitle}
-          </h1>
           <p className="ev_hero_eyebrow">
             {HERO_CONTENT.eyebrowBefore}
             <strong>{HERO_CONTENT.eyebrowStrong}</strong>
             {HERO_CONTENT.eyebrowAfter}
           </p>
-          <div className="ev_hero_display" aria-hidden="true">
+          <h1 className="ev_hero_display" id="hero-heading">
             {HERO_CONTENT.displayLine1}
             <br />
             {HERO_CONTENT.displayLine2}
-          </div>
+            <span className="ev_sr_only"> — {HERO_CONTENT.srTitle}</span>
+          </h1>
 
           <div className="ev_hero_bottom">
             <h2 className="ev_hero_sub">{HERO_CONTENT.subtitle}</h2>

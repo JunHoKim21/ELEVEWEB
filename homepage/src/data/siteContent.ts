@@ -33,7 +33,7 @@ export const HERO_CONTENT = {
   displayLine2: "ELEVEWEB",
   subtitle:
     "신뢰도와 문의 전환율이 핵심인 병·의원, 법무·세무 전문직, 인테리어·건축, B2B 브랜드를 위해 100% 독립 소유권 웹사이트를 구축합니다.",
-  poster: "/media/hero-poster.png",
+  poster: "/media/hero-poster.webp",
   videoMp4: "/media/hero-bg.mp4",
 };
 
@@ -56,21 +56,21 @@ export const STANDARD_CARDS = [
     tag: "DIRECT EXECUTION",
     title: "외주 하청 없는 직접 제작",
     desc: "기획부터 개발까지 제작 책임자가 하청 없이 직접 수행해 커뮤니케이션 왜곡과 품질 편차를 차단합니다.",
-    image: "/media/standard-card-1.png",
+    image: "/media/standard-card-1.webp",
   },
   {
     index: "02",
     tag: "LIVE WEB REVIEW",
     title: "정적 JPG 대신 '라이브 웹' 1차 검수",
     desc: "실제 PC·모바일 브라우저 테스트 URL로 1차 시안을 직접 확인하고 결정하며, 단계별 정산 기준을 계약서에 명시합니다.",
-    image: "/media/standard-card-2.png",
+    image: "/media/standard-card-2.webp",
   },
   {
     index: "03",
     tag: "100% OWNERSHIP",
     title: "임대형 종속 없는 독립 소유권 & 경량 CMS",
     desc: "월 구독료나 기능 제약 없이 소스·도메인·서버 소유권을 100% 귀속시키며, 표준 기술 기반이라 어떤 개발자든 이어서 관리할 수 있습니다.",
-    image: "/media/standard-card-3.png",
+    image: "/media/standard-card-3.webp",
   },
 ];
 
@@ -287,7 +287,7 @@ export const CLIENT_PREP_ITEMS = [
 ];
 
 export const GUARANTEE_CONTENT = {
-  backdrop: "/media/trust-backdrop.png",
+  backdrop: "/media/trust-backdrop.webp",
   eyebrow: "SEE IT LIVE BEFORE YOU DECIDE",
   title: "1차 라이브 웹 시안을 직접 보고 결정하세요.",
   subtitle:

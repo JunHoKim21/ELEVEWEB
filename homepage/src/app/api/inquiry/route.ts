@@ -1,3 +1,4 @@
+import { randomInt } from "crypto";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -5,14 +6,19 @@ import nodemailer from "nodemailer";
  * 견적·상담 문의 접수 → 운영자 메일 발송 (Gmail SMTP · 앱 비밀번호)
  *
  * 환경변수
- * - GMAIL_USER         : 발신 Gmail 주소 (필수, 운영 환경)
- * - GMAIL_APP_PASSWORD : Google 계정 앱 비밀번호 16자리 (필수, 운영 환경)
- * - INQUIRY_TO_EMAIL   : 문의 수신 주소 (선택, 기본값: GMAIL_USER)
- *
- * 메일 발송에 실패하면 고객에게 성공으로 표시하지 않고, 카카오톡·이메일 대체 경로를 안내한다.
+ * - GMAIL_USER           : 발신 Gmail 주소 (필수, 운영 환경)
+ * - GMAIL_APP_PASSWORD   : Google 계정 앱 비밀번호 16자리 (필수, 운영 환경)
+ * - INQUIRY_TO_EMAIL     : 문의 수신 주소 (선택, 기본값: GMAIL_USER)
+ * - NEXT_PUBLIC_SITE_URL : 허용 Origin 도메인 (기본값: https://eleveweb.jk-str.com)
  */
 
 export const runtime = "nodejs";
+
+const MAX_BODY_BYTES = 16 * 1024; // 16KB
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10분
+const RATE_MAX_REQUESTS = 5;
+
+const ipHits = new Map<string, number[]>();
 
 interface InquiryPayload {
   name?: string;
@@ -29,8 +35,9 @@ interface InquiryPayload {
   website?: string;
 }
 
-
 const clip = (v: string | undefined, max: number) => (v ?? "").trim().slice(0, max);
+
+const stripCrlf = (v: string) => v.replace(/[\r\n]+/g, " ").trim();
 
 const escapeHtml = (v: string) =>
   v
@@ -40,8 +47,8 @@ const escapeHtml = (v: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-function bad(error: string) {
-  return NextResponse.json({ ok: false, error }, { status: 400 });
+function bad(error: string, status = 400) {
+  return NextResponse.json({ ok: false, error }, { status });
 }
 
 function fallback(status: number) {
@@ -56,10 +63,98 @@ function fallback(status: number) {
   );
 }
 
+function getClientIp(request: Request): string {
+  const xff = request.headers.get("x-forwarded-for");
+  if (xff) {
+    const first = xff.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const prev = (ipHits.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (prev.length >= RATE_MAX_REQUESTS) {
+    const oldest = prev[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - oldest)) / 1000));
+    ipHits.set(ip, prev);
+    return { allowed: false, retryAfterSec };
+  }
+  prev.push(now);
+  ipHits.set(ip, prev);
+  // 메모리 누수 방지: 맵이 커지면 만료된 키 정리
+  if (ipHits.size > 2000) {
+    for (const [key, list] of ipHits.entries()) {
+      const valid = list.filter((ts) => now - ts < RATE_WINDOW_MS);
+      if (valid.length === 0) ipHits.delete(key);
+      else ipHits.set(key, valid);
+    }
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) {
+    // 브라우저 POST가 아닌 직접 호출(서버 간 호출 등)은 운영 환경에서 차단
+    return process.env.NODE_ENV !== "production";
+  }
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (request.headers.get("host") || "").toLowerCase();
+    if (requestHost && originHost === requestHost) return true;
+
+    const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://eleveweb.jk-str.com";
+    const configuredHost = new URL(configuredUrl).host.toLowerCase();
+    if (originHost === configuredHost) return true;
+
+    if (process.env.NODE_ENV !== "production" && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHost)) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return bad("허용되지 않은 요청 출처입니다.", 403);
+  }
+
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return bad("지원하지 않는 요청 형식입니다.", 415);
+  }
+
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return bad("요청 크기가 허용 한도를 초과했습니다.", 413);
+  }
+
+  const clientIp = getClientIp(request);
+  const limit = checkRateLimit(clientIp);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "잠시 후 다시 시도해 주세요. (단시간 내 반복 문의가 제한되었습니다.)",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSec) },
+      }
+    );
+  }
+
   let body: InquiryPayload;
   try {
-    body = (await request.json()) as InquiryPayload;
+    const rawText = await request.text();
+    if (Buffer.byteLength(rawText, "utf8") > MAX_BODY_BYTES) {
+      return bad("요청 크기가 허용 한도를 초과했습니다.", 413);
+    }
+    body = JSON.parse(rawText) as InquiryPayload;
   } catch {
     return bad("요청 형식이 올바르지 않습니다.");
   }
@@ -92,7 +187,7 @@ export async function POST(request: Request) {
   const now = new Date();
   const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
   const datePart = kst.toISOString().slice(0, 10).replace(/-/g, "");
-  const referenceId = `EV-${datePart}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const referenceId = `EV-${datePart}-${randomInt(1000, 10000)}`;
   const receivedAt = kst.toISOString().slice(0, 16).replace("T", " ") + " (KST)";
 
   const rows: [string, string][] = [
@@ -108,7 +203,10 @@ export async function POST(request: Request) {
     ["민감정보 동의", body.sensitiveAgreed ? "동의" : "미동의"],
   ];
 
-  const subject = `[일레브웹 문의] ${name} · ${industry || "업종 미선택"} · ${(plan || "패키지 미선택").split(" ")[0]}`;
+  const safeName = stripCrlf(name);
+  const safeIndustry = stripCrlf(industry || "업종 미선택");
+  const safePlan = stripCrlf((plan || "패키지 미선택").split(" ")[0] || "패키지 미선택");
+  const subject = `[일레브웹 문의] ${safeName} · ${safeIndustry} · ${safePlan}`;
 
   const html = `<div style="font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif;max-width:640px;color:#141518">
   <h2 style="margin:0 0 16px;font-size:20px">새 견적·상담 문의가 접수되었습니다</h2>
@@ -130,7 +228,6 @@ export async function POST(request: Request) {
   const gmailUser = process.env.GMAIL_USER;
   const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   if (!gmailUser || !gmailPass) {
-    // 로컬 개발: 계정 정보 없이도 폼 흐름을 확인할 수 있게 로그만 남기고 성공 처리
     if (process.env.NODE_ENV !== "production") {
       console.info("[ELEVEWEB Inquiry - DEV, mail not sent]", subject, "\n" + text);
       return NextResponse.json({ ok: true, referenceId });
@@ -155,7 +252,7 @@ export async function POST(request: Request) {
       subject,
       html,
       text,
-      ...(email ? { replyTo: email } : {}),
+      ...(email ? { replyTo: stripCrlf(email) } : {}),
     });
   } catch (err) {
     const code = (err as { code?: string; responseCode?: number })?.code ?? "";
