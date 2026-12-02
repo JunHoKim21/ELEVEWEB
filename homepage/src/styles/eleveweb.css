@@ -472,7 +472,7 @@ video {
   background: var(--ev-navy);
 }
 
-.ev_quick_toggle {
+.ev_mobile_cta {
   display: none;
 }
 
@@ -541,7 +541,7 @@ video {
   transform: translateX(-50%);
   width: 150vw;
   height: calc(100% + 220px);
-  border-radius: 50% 50% 0 0;
+  border-radius: 50% 50% 0 0 / clamp(44px, 7.5vw, 130px) clamp(44px, 7.5vw, 130px) 0 0;
   background: var(--ev-light);
   border-top: 1px solid rgba(232, 238, 245, 0.5);
   box-shadow: 0 -20px 70px rgba(27, 54, 93, 0.24);
@@ -2034,41 +2034,49 @@ video {
     height: 48px;
   }
 
-  /* Mobile Quick Menu slide toggle */
+  /* Mobile: 사이드 메뉴 대신 하단 고정 CTA 바 */
   .ev_quick {
-    right: -76px;
-    transition: right 0.22s ease;
+    display: none;
   }
-  .ev_quick.open {
+  .ev_mobile_cta {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    left: 0;
     right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(15, 16, 19, 0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(232, 238, 245, 0.14);
+    transition: transform 0.22s ease;
   }
-  .ev_quick_list {
-    border-radius: 26px 0 0 26px;
-    padding: 16px 6px 12px;
-    gap: 10px;
+  .ev_mobile_cta.is-hidden {
+    transform: translateY(110%);
   }
-  .ev_quick_link {
-    width: 60px;
-    font-size: 11px;
-  }
-  .ev_quick_top {
-    width: 42px;
-    height: 42px;
-  }
-  .ev_quick_toggle {
+  .ev_mobile_cta a {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    transform: translateY(-50%);
-    width: 28px;
-    height: 68px;
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--ev-dark);
-    border-radius: 10px 0 0 10px;
-    box-shadow: -4px 0 14px rgba(20, 21, 24, 0.14);
+    gap: 8px;
+    height: 48px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .ev_mobile_cta_kakao {
+    background: #fee500;
+    color: #191919;
+  }
+  .ev_mobile_cta_form {
+    background: #ffffff;
+    color: var(--ev-ink);
+  }
+  .ev_footer {
+    padding-bottom: calc(48px + 68px);
   }
 
   .ev_standards {

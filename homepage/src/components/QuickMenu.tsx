@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUp,
-  ChevronLeft,
-  ChevronRight,
   FileText,
   Layers,
   MessageCircle,
@@ -13,23 +11,32 @@ import {
 import { COMPANY_INFO } from "@/data/siteContent";
 
 export default function QuickMenu() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [hideBar, setHideBar] = useState(false);
+
+  // 견적 문의 폼이 화면에 보이면 하단 고정 바를 숨겨 입력을 가리지 않는다
+  useEffect(() => {
+    const target = document.getElementById("contact-section");
+    if (!target) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHideBar(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(target);
+    return () => io.disconnect();
+  }, []);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <aside
-      aria-label="빠른 메뉴"
-      className={`ev_quick${mobileOpen ? " open" : ""}`}
-    >
+    <>
+    <aside aria-label="빠른 메뉴" className="ev_quick">
       <ul className="ev_quick_list">
         <li>
           <a
             href="#package-section"
             className="ev_quick_link"
-            onClick={() => setMobileOpen(false)}
           >
             <Layers size={18} />
             <span>패키지 단가</span>
@@ -39,7 +46,6 @@ export default function QuickMenu() {
           <a
             href="#process-section"
             className="ev_quick_link"
-            onClick={() => setMobileOpen(false)}
           >
             <FileText size={18} />
             <span>제작 절차</span>
@@ -51,7 +57,6 @@ export default function QuickMenu() {
             target="_blank"
             rel="noopener noreferrer"
             className="ev_quick_link"
-            onClick={() => setMobileOpen(false)}
           >
             <MessageCircle size={18} />
             <span>카톡 상담</span>
@@ -61,7 +66,6 @@ export default function QuickMenu() {
           <a
             href="#contact-section"
             className="ev_quick_link"
-            onClick={() => setMobileOpen(false)}
           >
             <Send size={18} />
             <span>견적 문의</span>
@@ -79,15 +83,26 @@ export default function QuickMenu() {
           </button>
         </li>
       </ul>
-
-      <button
-        type="button"
-        className="ev_quick_toggle"
-        aria-label={mobileOpen ? "빠른 메뉴 닫기" : "빠른 메뉴 열기"}
-        onClick={() => setMobileOpen((prev) => !prev)}
-      >
-        {mobileOpen ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-      </button>
     </aside>
+
+    <nav
+      aria-label="빠른 상담"
+      className={`ev_mobile_cta${hideBar ? " is-hidden" : ""}`}
+    >
+      <a
+        href={COMPANY_INFO.kakaoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ev_mobile_cta_kakao"
+      >
+        <MessageCircle size={18} />
+        <span>카톡 상담</span>
+      </a>
+      <a href="#contact-section" className="ev_mobile_cta_form">
+        <Send size={18} />
+        <span>견적 문의</span>
+      </a>
+    </nav>
+    </>
   );
 }
